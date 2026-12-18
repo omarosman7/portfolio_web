@@ -142,7 +142,7 @@ function applyText() {
   document.documentElement.lang = lang; document.documentElement.dir = isRTL() ? 'rtl' : 'ltr';
   document.documentElement.style.setProperty('--d', isRTL() ? -1 : 1);
   $('#lang').textContent = isRTL() ? 'EN' : 'ع';
-  document.title = isRTL() ? 'Omar Osman — مصمم جرافيك ومطوّر مواقع' : 'Omar Osman — Graphic designer & web developer';
+  document.title = openId ? caseTitle(openId) : baseTitle();
   build(); observe(); initScrub();
   requestAnimationFrame(() => $$('.split .w>i').forEach(n => n.closest('.split').classList.add('in')));
 }
@@ -154,11 +154,11 @@ function build() {
     return `<article class="s4" data-r><span class="s4n">0${i + 1}</span><h4>${nm}</h4><p>${L(s.d)}</p><ul class="s4c">${s.c.map(x => `<li>${x}</li>`).join('')}</ul><p class="s4p">${L(s.pk ? SVC4T.pkp : SVC4T.price)}</p>${cta}</article>` }).join('');
   $('#scenes').innerHTML = PROJ.map((p, i) => `<article class="scene" style="--bg:${p.bg};--fg:${p.fg};--a:${p.a}" data-id="${p.id}">
     <div class="sc-txt"><h3>${pname(p)}</h3><p class="sc-cat">${L(p.cat)}</p><p class="sc-p">${L(p.tag)}</p>
-    <div class="sc-links"><button class="btn" data-mag data-cur="view" data-open="${p.id}">${L(T.case)}</button><a class="link" href="${p.url}" target="_blank" rel="noopener">${L(T.live)}</a></div></div>
-    <div class="frames" data-cur="view" data-open="${p.id}"><div class="bf"><img src="assets/img/${p.imgs[0]}.webp" alt="${p.name}" width="1920" height="${p.imgs[0].startsWith('nawarat-1') || p.imgs[0] === 'velora-1' ? 1080 : 1080}" loading="lazy"></div><div class="bf"><img src="assets/img/${p.imgs[1]}.webp" alt="${p.name}" width="1920" height="1080" loading="lazy"></div></div>
+    <div class="sc-links"><a class="btn" data-mag data-cur="view" href="${casePath(p.id)}" data-open="${p.id}">${L(T.case)}</a><a class="link" href="${p.url}" target="_blank" rel="noopener">${L(T.live)}</a></div></div>
+    <a class="frames" data-cur="view" href="${casePath(p.id)}" data-open="${p.id}" aria-label="${pname(p)}"><div class="bf"><img src="/assets/img/${p.imgs[0]}.webp" alt="${p.name}" width="1920" height="${p.imgs[0].startsWith('nawarat-1') || p.imgs[0] === 'velora-1' ? 1080 : 1080}" loading="lazy"></div><div class="bf"><img src="/assets/img/${p.imgs[1]}.webp" alt="${p.name}" width="1920" height="1080" loading="lazy"></div></a>
     <span class="sc-no">${i + 1} / ${PROJ.length}</span></article>`).join('');
-  $('#bh').innerHTML = BH.map(b => `<a href="${b.u}" target="_blank" rel="noopener" data-cur="view" data-r><figure><img src="assets/img/${b.img}.webp" alt="${b.t}" width="834" height="456" loading="lazy"></figure><h4>${b.t}</h4><p>${L(b.c)}</p></a>`).join('');
-  $$('[data-open]').forEach(el => el.onclick = () => openCase(el.dataset.open));
+  $('#bh').innerHTML = BH.map(b => `<a href="${b.u}" target="_blank" rel="noopener" data-cur="view" data-r><figure><img src="/assets/img/${b.img}.webp" alt="${b.t}" width="834" height="456" loading="lazy"></figure><h4>${b.t}</h4><p>${L(b.c)}</p></a>`).join('');
+  $$('[data-open]').forEach(el => el.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); openCase(el.dataset.open) });
   renderPlans();
   $('#tl').innerHTML = '<i class="tl-line" id="tlLine"></i>' + STEPS.map((s, i) => `<div class="st" data-r><b>0${i + 1}</b><h3>${L(s)[0]}</h3><p>${L(s)[1]}</p></div>`).join('');
   $('#paths').innerHTML = PATHS.map((p, i) => `<a class="path" data-r data-mag href="${wa(isRTL() ? `السلام عليكم يا عمر، شفت عرض نهاية السنة على موقعك وحابب أستفيد منه. مهتم بـ ${p.ar[0]}` : `Hi Omar, I saw the year-end offer on your site and would like to use it. I'm interested in: ${p.en[0]}`)}" target="_blank" rel="noopener"><div><h3>${L(p)[0]}</h3><p>${L(p)[1]}</p></div><span class="go">→</span></a>`).join('');
@@ -322,22 +322,41 @@ function tickCd() {
 setInterval(tickCd, 1000);
 
 /* ---------- case study overlay ---------- */
-function openCase(id) {
+function casePath(id) { return '/work/' + id }
+function caseId() {
+  const m = location.pathname.match(/^\/work\/([a-z0-9_-]+)\/?$/i);
+  const h = (location.hash || '').match(/^#\/?work\/([a-z0-9_-]+)\/?$/i);
+  const id = (m && m[1]) || (h && h[1]);
+  return id && PROJ.some(p => p.id === id) ? id : null;
+}
+function baseTitle() { return isRTL() ? 'Omar Osman — مصمم جرافيك ومطوّر مواقع' : 'Omar Osman — Graphic designer & web developer' }
+function caseTitle(id) { const p = PROJ.find(x => x.id === id); return p ? `${pname(p)} — Omar Osman` : baseTitle() }
+let openId = null;
+function openCase(id, o) {
   const p = PROJ.find(x => x.id === id), c = $('#case');
+  if (!p) return;
   c.style.cssText = `--bg:${p.bg};--fg:${p.fg};--a:${p.a}`;
   $('#caseBody').innerHTML = `<div class="cs"><h1>${pname(p)}</h1>${p.concept ? `<span class="cbadge">${L(T.concept)}</span>` : ''}<p class="tag">${L(p.tag)}</p><p class="lead">${L(p.intro)}</p>
   <p class="sc-links" style="margin-top:24px"><a class="btn" style="background:${p.a};color:${p.bg}" href="${p.url}" target="_blank" rel="noopener">${L(T.live)}</a></p>
-  <div class="cs-img"><img src="assets/img/${p.imgs[0]}.webp" alt="${p.name}" width="1920" height="1080"></div>
+  <div class="cs-img"><img src="/assets/img/${p.imgs[0]}.webp" alt="${p.name}" width="1920" height="1080"></div>
   <div class="cs-sec"><h2>${L(T.chT)}</h2><p>${L(p.ch)}</p></div>
   <div class="cs-sec"><h2>${L(T.didT)}</h2><p>${L(p.did)}</p></div>
   <div class="cs-sec"><h2>${L(T.decT)}</h2><div class="dec">${p.dec.map((d, i) => `<div><b>0${i + 1}</b><div><h3>${L(d)[0]}</h3><p>${L(d)[1]}</p></div></div>`).join('')}</div></div>
-  ${p.imgs.map(n => `<div class="cs-img"><img src="assets/img/${n}.webp" alt="${p.name}" width="1920" height="1080" loading="lazy"></div>`).join('')}
+  ${p.imgs.map(n => `<div class="cs-img"><img src="/assets/img/${n}.webp" alt="${p.name}" width="1920" height="1080" loading="lazy"></div>`).join('')}
   <div class="cs-sec"><h2>${L(T.dlT)}</h2><p>${L(p.dl)}</p></div>
   <div class="cs-cta"><h2>${L(T.cta)}</h2><a class="btn big" target="_blank" rel="noopener" href="${wa(CFG.msg[lang])}">${L(T.talk)}</a></div></div>`;
   orb.className = 'orb'; c.setAttribute('aria-hidden', 'false'); c.classList.add('on'); c.scrollTop = 0; document.body.classList.add('lock');
+  openId = id; c.dataset.id = id; document.title = caseTitle(id);
+  if (!o || o.push !== false) { const u = casePath(id); if (location.pathname + location.hash !== u) history.pushState({ case: id }, '', u) }
 }
-function closeCase() { orb.className = 'orb'; $('#case').classList.remove('on'); $('#case').setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock') }
-$('#caseX').onclick = closeCase; addEventListener('keydown', e => e.key === 'Escape' && closeCase());
+function closeCase(o) {
+  orb.className = 'orb'; $('#case').classList.remove('on'); $('#case').setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock');
+  openId = null; document.title = baseTitle();
+  if (!o || o.history !== false) { if (history.state && history.state.case) history.back(); else if (location.pathname !== '/' || location.hash) history.replaceState({}, '', '/') }
+}
+$('#caseX').onclick = () => closeCase();
+addEventListener('keydown', e => e.key === 'Escape' && $('#case').classList.contains('on') && closeCase());
+addEventListener('popstate', () => { const id = caseId(); if (id) openCase(id, { push: false }); else closeCase({ history: false }) });
 
 /* ---------- menu + language ---------- */
 function closeMenu() { $('#menu').classList.remove('on'); $('#burger').classList.remove('on'); document.body.classList.remove('lock') }
@@ -350,13 +369,16 @@ $('#lang').onclick = () => {
 /* ---------- preloader ---------- */
 function preload() {
   const pre = $('#pre'), cnt = $('#cnt'); let n = 0;
-  const fin = () => { pre.classList.add('done'); document.body.classList.remove('lock'); setTimeout(() => pre.remove(), 1300) };
-  if (RM || sessionStorage.getItem('seen')) return fin();
+  const fin = () => { pre.classList.add('done'); if (!$('#case').classList.contains('on')) document.body.classList.remove('lock'); setTimeout(() => pre.remove(), 1300) };
+  if (RM || sessionStorage.getItem('seen') || $('#case').classList.contains('on')) return fin();
   document.body.classList.add('lock'); sessionStorage.setItem('seen', 1);
   const t = setInterval(() => { n = Math.min(100, n + 4 + Math.random() * 6); cnt.textContent = Math.floor(n); if (n >= 100) { clearInterval(t); setTimeout(fin, 250) } }, 55);
 }
 
 /* ---------- init ---------- */
-applyText(); tickCd(); onScroll(); tickMq(); preload(); detectCountry();
+applyText(); tickCd(); onScroll(); tickMq();
+const deep = caseId();
+if (deep) openCase(deep, { push: false });
+preload(); detectCountry();
 document.fonts && document.fonts.ready.then(onScroll);
 })();
