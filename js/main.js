@@ -95,7 +95,18 @@ const PROJ = [
     dec: [{ ar: ['الخط يتكلم', 'عناوين كبيرة بخط سيريف مع كلمة مائلة، تعطي إيقاع أزياء بدون زخرفة'], en: ['The type speaks', 'Large serif headlines with one italic word give a fashion rhythm without decoration'] },
       { ar: ['المونوغرام كنسيج', 'رمز البراند يتحول لنمط خفيف يعطي الموقع هوية مميزة'], en: ['Monogram as texture', 'The brand mark becomes a light pattern that gives the site a distinct identity'] },
       { ar: ['مساحات بيضاء سخية', 'المنتجات تتنفس، والتسوق يصير تجربة هادئة'], en: ['Generous white space', 'Products breathe, and shopping becomes a calm experience'] }],
-    dl: { ar: 'تصميم واجهات المتجر · نظام الهوية والمونوغرام · الصفحة الرئيسية · صفحة المجموعة مع التصنيفات (ملابس، ملابس خارجية، أساسيات)', en: 'Store UI design · Identity and monogram system · Home page · Collection page with filters (clothing, outerwear, essentials)' } }
+    dl: { ar: 'تصميم واجهات المتجر · نظام الهوية والمونوغرام · الصفحة الرئيسية · صفحة المجموعة مع التصنيفات (ملابس، ملابس خارجية، أساسيات)', en: 'Store UI design · Identity and monogram system · Home page · Collection page with filters (clothing, outerwear, essentials)' } },
+  { id: 'sa3eqa', name: 'صاعقة', nameEn: 'Sa3eqa', bg: '#12081F', fg: '#F3EEFF', a: '#FF2D55', url: 'https://sa3eqa.vercel.app/',
+    imgs: ['sa3eqa-1', 'sa3eqa-2'],
+    cat: { ar: 'منصة تعليمية لطلاب الثانوية العامة', en: 'Learning platform for Thanaweya Amma students' },
+    tag: { ar: 'مذاكرة تحس إنها منافسة، مش واجب', en: 'Studying that feels like a competition, not homework' },
+    intro: { ar: 'منصة تعليمية مجانية لطلاب الصف الثالث الثانوي في مصر: بنك أسئلة وامتحانات، وتحدٍّ يومي وترتيب، ومكتبة ملفات ومراجعات، ومساعد داخل المنصة يشرح ويحل من صورة', en: 'A free learning platform for third-year secondary students in Egypt: a question bank and exams, a daily challenge and ranking, a library of files and revision sheets, and an in-platform assistant that explains and solves from a photo' },
+    ch: { ar: 'المنصة فيها حاجات كتير في نفس الوقت: بنك أسئلة، وامتحانات، وترتيب، ومكتبة، ومساعد\nوالطالب بيفتحها من موبايله بين درس ودرس، فشاشة مزدحمة معناها إنه يقفلها\nالتحدي إن كل ده يفضل واضح، والمنافسة تبان من غير ما تتحول لضجة', en: 'The platform holds a lot at once: a question bank, exams, ranking, a library and an assistant\nStudents open it on their phone between lessons, so a crowded screen means they close it\nThe challenge: keep all of that clear, and let the competition show without turning into noise' },
+    did: { ar: 'بنيت الهوية: اللوجو، وخط ثمانية، ولوحة ألوان غامقة فيها الكورال والذهبي\nصممت الشاشات على الموبايل الأول، بالعربي والإنجليزي، بنفس الترتيب والوضوح\nوربطت الاستخدام في مسار واحد: يسجل، ويعلم اللي خلصه من المنهج، ويبدأ التحدي', en: 'I built the identity: the logo, the Thmanyah typeface, and a dark palette with coral and gold\nI designed the screens phone-first, in Arabic and English, with the same order and clarity\nAnd tied it into one path: sign up, mark what you finished from the curriculum, start the challenge' },
+    dec: [{ ar: ['الموبايل قبل الديسكتوب', 'التحدي اليومي والترتيب بيحصلوا في ثواني على الموبايل، فالأرقام والأزرار كبيرة والمسافات واسعة'], en: ['Phone before desktop', 'The daily challenge and the ranking happen in seconds on a phone, so numbers and buttons are large and the spacing is generous'] },
+      { ar: ['الذهبي للحالة، والكورال للحركة', 'الذهبي بيعلّم على الأرقام والترتيب والملفات، والكورال محجوز للأزرار اللي بتعمل حاجة فعلًا'], en: ['Gold for status, coral for action', 'Gold marks numbers, ranking and files; coral is kept for buttons that actually do something'] },
+      { ar: ['المكتبة لوحدها', 'ملفات المراجعات والملخصات على صفحة مستقلة تبدأ من المادة، والطالب يوصل للملف من غير ما يسجل'], en: ['The library stands on its own', 'Revision files and summaries live on their own page that starts from the subject, so a student reaches a file without signing up'] }],
+    dl: { ar: 'الهوية واللوجو · نظام الألوان والخطوط · واجهة المنصة · بنك الأسئلة والامتحانات · المكتبة · نسخة عربية وإنجليزية · تطبيق ويب يتثبت على الموبايل', en: 'Identity and logo · Color and type system · Platform UI · Question bank and exams · Library · Arabic and English versions · Installable web app' } }
 ];
 const BH = [
   { img: 'bh-donutto', t: 'Donutto | Brand Identity Design', c: { ar: 'هوية بصرية', en: 'Brand identity' }, u: 'https://www.behance.net/gallery/252969391/Donutto-Brand-Identity-Design' },
@@ -114,6 +125,7 @@ const T = { concept: { ar: 'مشروع مفاهيمي', en: 'Concept project' },
   drag: { ar: 'اسحب', en: 'Drag' }
 };
 const L = o => o[lang];
+const pname = p => (lang === 'ar' || !p.nameEn) ? p.name : p.nameEn;
 
 /* ---------- text split (Arabic by WORDS only) ---------- */
 function split(el, text, hl) {
@@ -141,7 +153,7 @@ function build() {
     const cta = s.pk ? `<a class="btn ghost" data-mag href="#pricing">${L(SVC4T.pkc)}</a>` : `<a class="btn ghost wa-p" data-mag target="_blank" rel="noopener" href="${wa(msg)}">${L(SVC4T.cta)}</a>`;
     return `<article class="s4" data-r><span class="s4n">0${i + 1}</span><h4>${nm}</h4><p>${L(s.d)}</p><ul class="s4c">${s.c.map(x => `<li>${x}</li>`).join('')}</ul><p class="s4p">${L(s.pk ? SVC4T.pkp : SVC4T.price)}</p>${cta}</article>` }).join('');
   $('#scenes').innerHTML = PROJ.map((p, i) => `<article class="scene" style="--bg:${p.bg};--fg:${p.fg};--a:${p.a}" data-id="${p.id}">
-    <div class="sc-txt"><h3>${p.name}</h3><p class="sc-cat">${L(p.cat)}</p><p class="sc-p">${L(p.tag)}</p>
+    <div class="sc-txt"><h3>${pname(p)}</h3><p class="sc-cat">${L(p.cat)}</p><p class="sc-p">${L(p.tag)}</p>
     <div class="sc-links"><button class="btn" data-mag data-cur="view" data-open="${p.id}">${L(T.case)}</button><a class="link" href="${p.url}" target="_blank" rel="noopener">${L(T.live)}</a></div></div>
     <div class="frames" data-cur="view" data-open="${p.id}"><div class="bf"><img src="assets/img/${p.imgs[0]}.webp" alt="${p.name}" width="1920" height="${p.imgs[0].startsWith('nawarat-1') || p.imgs[0] === 'velora-1' ? 1080 : 1080}" loading="lazy"></div><div class="bf"><img src="assets/img/${p.imgs[1]}.webp" alt="${p.name}" width="1920" height="1080" loading="lazy"></div></div>
     <span class="sc-no">${i + 1} / ${PROJ.length}</span></article>`).join('');
@@ -313,7 +325,7 @@ setInterval(tickCd, 1000);
 function openCase(id) {
   const p = PROJ.find(x => x.id === id), c = $('#case');
   c.style.cssText = `--bg:${p.bg};--fg:${p.fg};--a:${p.a}`;
-  $('#caseBody').innerHTML = `<div class="cs"><h1>${p.name}</h1>${p.concept ? `<span class="cbadge">${L(T.concept)}</span>` : ''}<p class="tag">${L(p.tag)}</p><p class="lead">${L(p.intro)}</p>
+  $('#caseBody').innerHTML = `<div class="cs"><h1>${pname(p)}</h1>${p.concept ? `<span class="cbadge">${L(T.concept)}</span>` : ''}<p class="tag">${L(p.tag)}</p><p class="lead">${L(p.intro)}</p>
   <p class="sc-links" style="margin-top:24px"><a class="btn" style="background:${p.a};color:${p.bg}" href="${p.url}" target="_blank" rel="noopener">${L(T.live)}</a></p>
   <div class="cs-img"><img src="assets/img/${p.imgs[0]}.webp" alt="${p.name}" width="1920" height="1080"></div>
   <div class="cs-sec"><h2>${L(T.chT)}</h2><p>${L(p.ch)}</p></div>
