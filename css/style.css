@@ -374,4 +374,8 @@ section{position:relative;padding-inline:var(--pad)}
   .cs-cta{padding-block:64px}
   .cs-cta h2{font-size:clamp(28px,8.4vw,44px)}
   .x{box-shadow:0 12px 34px -12px #000,0 0 0 1px rgba(255,255,255,.18)}
+  .nav{gap:10px;padding-inline:16px 10px}
+  .nav-logo img{height:44px}
+  #strip .cd-mini,#strip .mq-in>.cd-mini+i{display:none}
+  #strip{font-size:14px}
 }
